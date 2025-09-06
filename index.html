@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Forms Showcase – Pure HTML & CSS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Survey Team</h1>
+          <div class="sub">A mini project featuring multiple, accessible, responsive forms and modern UI patterns.</div>
+        </div>
+      </div>
+      <nav aria-label="Form sections">
+        <a href="#signup">Sign Up</a>
+        <a href="#checkout">Checkout</a>
+        <a href="#contact">Contact</a>
+        <a href="#survey">Survey</a>
+        <a href="#components">Components</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sign Up Form -->
+    <section id="signup" aria-labelledby="signup-title">
+      <h2 id="signup-title">Create Account</h2>
+      <p class="lead">Uses floating labels and HTML5 validation. Try submitting with empty fields or invalid email/password.</p>
+
+      <form class="grid two" action="#" method="post" novalidate>
+        <div class="float">
+          <input id="first" name="first" type="text" placeholder=" " required autocomplete="given-name" />
+          <label for="first">First name</label>
+        </div>
+        <div class="float">
+          <input id="last" name="last" type="text" placeholder=" " required autocomplete="family-name" />
+          <label for="last">Last name</label>
+        </div>
+        <div class="float" style="grid-column:1/-1">
+          <input id="email" name="email" type="email" placeholder=" " required inputmode="email" autocomplete="email" />
+          <label for="email">Email address</label>
+          <div class="hint">We'll never share your email.</div>
+        </div>
+        <div class="float">
+          <input id="pass" name="pass" type="password" placeholder=" " required minlength="8" autocomplete="new-password" />
+          <label for="pass">Password (min 8)</label>
+        </div>
+        <div class="float">
+          <input id="pass2" name="pass2" type="password" placeholder=" " required minlength="8" autocomplete="new-password" />
+          <label for="pass2">Confirm password</label>
+        </div>
+        <div class="check" >
+          <input id="terms" name="terms" type="checkbox" required />
+          <label for="terms">I agree to the <a href="#" target="_blank">Terms & Conditions</a>.</label>
+        </div>
+        <div class="actions" style="grid-column:1/-1">
+          <button class="btn primary" type="submit">Create account</button>
+          <button class="btn ghost" type="reset">Reset</button>
+          <span class="pill">Tip: Use <code class="kbd">Tab</code> to explore focus states</span>
+        </div>
+      </form>
+    </section>
+
+    <!-- Checkout Form -->
+    <section id="checkout" aria-labelledby="checkout-title">
+      <h2 id="checkout-title">Checkout</h2>
+      <p class="lead">Two-step layout: address + payment. Pure CSS visuals and semantic inputs.</p>
+
+      <div class="steps">
+        <div class="step"><div class="dot">1</div><span>Shipping</span></div>
+        <div class="step"><div class="dot">2</div><span>Payment</span></div>
+      </div>
+
+      <form class="grid two" action="#" method="post">
+        <fieldset class="grid two" style="grid-column:1/-1;border:none;padding:0;margin:0">
+          <legend class="pill">Shipping Address</legend>
+          <div class="control">
+            <label for="addr-name">Full name</label>
+            <input id="addr-name" name="addr-name" required autocomplete="name">
+          </div>
+          <div class="control">
+            <label for="addr-phone">Phone</label>
+            <input id="addr-phone" name="addr-phone" type="tel" inputmode="tel" placeholder="9876543210" pattern="[0-9]{10}" required>
+            <div class="hint">10 digits, numbers only.</div>
+          </div>
+          <div class="control" style="grid-column:1/-1">
+            <label for="addr-line1">Address line 1</label>
+            <input id="addr-line1" name="addr-line1" required autocomplete="address-line1">
+          </div>
+          <div class="control" style="grid-column:1/-1">
+            <label for="addr-line2">Address line 2 (optional)</label>
+            <input id="addr-line2" name="addr-line2" autocomplete="address-line2">
+          </div>
+          <div class="control">
+            <label for="addr-city">City</label>
+            <input id="addr-city" name="addr-city" required autocomplete="address-level2">
+          </div>
+          <div class="control">
+            <label for="addr-state">State</label>
+            <select id="addr-state" name="addr-state" required>
+              <option value="" selected disabled>Choose…</option>
+              <option>Delhi</option>
+              <option>Karnataka</option>
+              <option>Maharashtra</option>
+              <option>Tamil Nadu</option>
+              <option>Telangana</option>
+            </select>
+          </div>
+          <div class="control">
+            <label for="addr-zip">PIN Code</label>
+            <input id="addr-zip" name="addr-zip" inputmode="numeric" pattern="[0-9]{6}" placeholder="560001" required>
+          </div>
+          <div class="control">
+            <label for="addr-country">Country</label>
+            <select id="addr-country" name="addr-country" required>
+              <option value="" selected disabled>Choose…</option>
+              <option>India</option>
+              <option>USA</option>
+              <option>UK</option>
+              <option>Germany</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <fieldset class="grid two" style="grid-column:1/-1;border:none;padding:0;margin-top:8px">
+          <legend class="pill">Payment</legend>
+          <div class="control">
+            <label for="card-name">Name on card</label>
+            <input id="card-name" name="card-name" required autocomplete="cc-name">
+          </div>
+          <div class="control">
+            <label for="card-num">Card number</label>
+            <input id="card-num" name="card-num" inputmode="numeric" pattern="[0-9]{16}" placeholder="1234123412341234" required autocomplete="cc-number">
+            <div class="hint">16 digits, no spaces.</div>
+          </div>
+          <div class="control">
+            <label for="card-exp">Expiry (MM/YY)</label>
+            <input id="card-exp" name="card-exp" inputmode="numeric" pattern="(0[1-9]|1[0-2])\/[0-9]{2}" placeholder="08/28" required autocomplete="cc-exp">
+          </div>
+          <div class="control">
+            <label for="card-cvv">CVV</label>
+            <input id="card-cvv" name="card-cvv" inputmode="numeric" pattern="[0-9]{3}" placeholder="123" required autocomplete="cc-csc">
+          </div>
+          <div class="check" style="grid-column:1/-1">
+            <input id="save-card" type="checkbox" />
+            <label for="save-card">Save card for next time</label>
+          </div>
+          <div class="actions" style="grid-column:1/-1">
+            <button class="btn primary" type="submit">Pay now</button>
+            <button class="btn" type="button">Apply coupon</button>
+          </div>
+        </fieldset>
+      </form>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact Us</h2>
+      <p class="lead">Accessible labels, helper text, select, textarea, and file upload with custom styles.</p>
+
+      <form class="grid two" action="#" method="post" enctype="multipart/form-data">
+        <div class="control">
+          <label for="topic">Topic</label>
+          <select id="topic" name="topic" required>
+            <option value="" disabled selected>Select a topic</option>
+            <option>General</option>
+            <option>Support</option>
+            <option>Billing</option>
+            <option>Careers</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="priority">Priority</label>
+          <select id="priority" name="priority" required>
+            <option value="" disabled selected>Choose priority</option>
+            <option>Low</option>
+            <option>Normal</option>
+            <option>High</option>
+          </select>
+        </div>
+        <div class="control" style="grid-column:1/-1">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Write your message…" required></textarea>
+          <div class="hint">Min 20 characters recommended.</div>
+        </div>
+        <div class="control" style="grid-column:1/-1">
+          <label for="attach">Attachment (optional)</label>
+          <input id="attach" name="attach" type="file" accept="image/*,.pdf">
+          <div class="hint">Accepted: images or PDF</div>
+        </div>
+        <div class="actions" style="grid-column:1/-1">
+          <button class="btn primary" type="submit">Send message</button>
+          <button class="btn ghost" type="reset">Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Survey Form -->
+    <section id="survey" aria-labelledby="survey-title">
+      <h2 id="survey-title">Quick Feedback Survey</h2>
+      <p class="lead">Demonstrates radios, checkboxes, range slider, and inline options.</p>
+
+      <form class="grid" action="#" method="post">
+        <div class="inline">
+          <span>How did you hear about us?</span>
+          <label class="pill"><input type="radio" name="src" value="search" required> Search</label>
+          <label class="pill"><input type="radio" name="src" value="social"> Social</label>
+          <label class="pill"><input type="radio" name="src" value="friend"> Friend</label>
+          <label class="pill"><input type="radio" name="src" value="other"> Other</label>
+        </div>
+
+        <div class="grid two">
+          <div class="check">
+            <input id="feat1" type="checkbox" name="features" value="ui">
+            <label for="feat1">Clean UI</label>
+          </div>
+          <div class="check">
+            <input id="feat2" type="checkbox" name="features" value="speed">
+            <label for="feat2">Fast performance</label>
+          </div>
+          <div class="check">
+            <input id="feat3" type="checkbox" name="features" value="docs">
+            <label for="feat3">Helpful documentation</label>
+          </div>
+          <div class="check">
+            <input id="feat4" type="checkbox" name="features" value="support">
+            <label for="feat4">Great support</label>
+          </div>
+        </div>
+
+        <div class="control">
+          <label for="satisfaction">Satisfaction: <output id="sat-out" for="satisfaction">5</output>/10</label>
+          <input id="satisfaction" name="satisfaction" type="range" min="0" max="10" value="5" oninput="satOut.value = this.value">
+        </div>
+
+        <div class="actions">
+          <button class="btn primary">Submit feedback</button>
+          <span class="pill">Instant HTML5 validation, no JS required</span>
+        </div>
+      </form>
+    </section>
+
+    <!-- Components Library -->
+    <section id="components" aria-labelledby="components-title">
+      <h2 id="components-title">Reusable Form Components</h2>
+      <p class="lead">Mix & match these building blocks in your own projects.</p>
+      <div class="grid three">
+        <div>
+          <div class="banner ok">Success: Your profile was saved.</div>
+        </div>
+        <div>
+          <div class="banner err">Error: Please check the highlighted fields.</div>
+        </div>
+        <div>
+          <div class="pill">Beta</div>
+        </div>
+        <div>
+          <div class="control">
+            <label for="comp-text">Text input</label>
+            <input id="comp-text" placeholder="Placeholder" required>
+          </div>
+        </div>
+        <div>
+          <div class="control">
+            <label for="comp-select">Select</label>
+            <select id="comp-select"><option>Option A</option><option>Option B</option></select>
+          </div>
+        </div>
+        <div>
+          <div class="control">
+            <label for="comp-area">Textarea</label>
+            <textarea id="comp-area" placeholder="Write something…"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made with ❤ using semantic HTML and modern CSS. You can split each form into its own page, hook a backend later, or enhance with JS if needed.</p>
+  </footer>
+
+  <!-- Tiny helper for range output (allowed: minimal, progressive enhancement) -->
+  <script>
+    const sat = document.getElementById('satisfaction');
+    const satOut = document.getElementById('sat-out');
+    if(sat && satOut){ sat.addEventListener('input', e => satOut.textContent = e.target.value); }
+  </script>
+</body>
+</html>
